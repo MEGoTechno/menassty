@@ -77,6 +77,9 @@
   font-size: 1.05rem;
   font-weight: 700;
 }
+.ft__col {
+  list-style: none;
+}
 .ft__col li + li {
   margin-top: 8px;
 }
