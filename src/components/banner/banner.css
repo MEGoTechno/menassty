@@ -1,0 +1,29 @@
+.banner {
+  position: relative;
+  background: linear-gradient(45deg, var(--a), var(--ab));
+  color: #fff;
+  /* text-align: center; */
+  padding: 100px 24px;
+  overflow: hidden;
+  /* min-height: 100vh; */
+}
+
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 70px;
+  background: #fff; /* must match the page background */
+}
+
+.banner::before {
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.banner::after {
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}

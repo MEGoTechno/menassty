@@ -1,0 +1,49 @@
+.dots-bg {
+  --dots-color: rgb(51, 185, 140); /* dot color */
+  --dots-size: 16px; /* spacing between dots */
+  --dots-inset: 0px; /* gap from the container edge */
+  --dots-clear: 28%; /* size of the empty center (0% = no hole) */
+
+  position: relative;
+  isolation: isolate;
+}
+
+.dots-bg::before {
+  content: "";
+  position: absolute;
+  inset: var(--dots-inset);
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--dots-color) 40%, transparent) 1.3px,
+    transparent 1.7px
+  );
+  background-size: var(--dots-size) var(--dots-size);
+  /* dots fade out toward the center so text stays clean */
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    transparent var(--dots-clear),
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    transparent var(--dots-clear),
+    #000 100%
+  );
+}
+
+/* optional: fade in when you add the class "dots-bg--in" (e.g. on scroll) */
+.dots-bg--fade::before {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.3s;
+}
+.dots-bg--fade.dots-bg--in::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots-bg--fade::before {
+    transition: none;
+  }
+}

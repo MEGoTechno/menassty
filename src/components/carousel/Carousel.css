@@ -1,0 +1,346 @@
+
+.c3d {
+  --w: 300px; /* card width */
+  --h: 400px; /* card height */
+  --step: 235px; /* horizontal distance between cards */
+  --depth: 120px; /* how far side cards sit back */
+  --bend: 14deg; /* how much side cards wrap toward the center */
+  --shrink: 0.13; /* scale lost per step away from center */
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+
+  /* controls theme (light) */
+  --c3d-bg: #eef0f7;
+  --c3d-ink: #23258a;
+  --c3d-line: #c5cbe0;
+  --c3d-accent: #3a3fcf;
+
+  font-family: "Figtree", system-ui, sans-serif;
+  color: #fff;
+  padding: 32px 0 24px;
+  outline: none;
+  cursor: grab;
+}
+
+@media (prefers-color-scheme: dark) {
+  .c3d {
+    --c3d-bg: #12142b;
+    --c3d-ink: #d9dcff;
+    --c3d-line: #3a3e66;
+    --c3d-accent: #8e92ff;
+  }
+}
+
+.c3d:focus-visible .c3d__stage {
+  outline: 2px solid var(--c3d-accent);
+  outline-offset: -4px;
+  border-radius: 24px;
+}
+
+/* ---------- stage: perspective lives here ---------- */
+.c3d__stage {
+  position: relative;
+  height: calc(var(--h) + 40px);
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* ---------- card ---------- */
+.c3d__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, var(--c1), var(--c2));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transform: translate(-50%, -50%) translateX(calc(var(--o) * var(--step)))
+    translateZ(calc(var(--abs) * var(--depth) * -1))
+    rotateY(calc(var(--o) * var(--bend) * -1))
+    scale(calc(1 - var(--abs) * var(--shrink)));
+
+  filter: brightness(calc(1 - var(--abs) * 0.16))
+    saturate(calc(1 - var(--abs) * 0.08));
+  box-shadow: 0 30px 50px -28px rgba(20, 24, 60, 0.55);
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.6s var(--ease),
+    opacity 0.45s ease;
+  will-change: transform;
+}
+
+.c3d__card.is-active {
+  box-shadow: 0 40px 70px -30px rgba(20, 24, 60, 0.7);
+}
+.c3d__card.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* edge shading: reads as the surface curving away */
+.c3d__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 12, 40, 0.28),
+    rgba(10, 12, 40, 0) 26%,
+    rgba(10, 12, 40, 0) 74%,
+    rgba(10, 12, 40, 0.28)
+  );
+}
+
+/* ---------- card content ---------- */
+/* ---------- image layer ---------- */
+.c3d__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.c3d__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* keep content above the image */
+.c3d__tag,
+.c3d__body {
+  position: relative;
+  z-index: 2;
+}
+
+.c3d__hit {
+  z-index: 3;
+}
+
+/* ---------- mode: top (image upper half, text lower half) ---------- */
+.c3d__card--top .c3d__media {
+  inset: 0 0 50% 0;            /* top 50% only */
+}
+.c3d__card--top .c3d__body {
+  position: absolute;
+  inset: 50% 0 0 0;            /* bottom 50% only */
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- mode: full (image on whole card + bottom shadow) ---------- */
+.c3d__card--full .c3d__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 10%,
+    rgba(0, 0, 0, 0.75) 25%,
+    rgba(0, 0, 0, 0.35) 50%,
+    transparent 70%
+  );
+}
+.c3d__card--full .c3d__body {
+  position: absolute;
+  inset: auto 0 0 0;           /* sits at the bottom */
+  padding: 20px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+/* End of image css ############################*/
+/* .carousel_image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+} */
+
+.c3d__tag {
+  align-self: flex-start;
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.c3d__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+.c3d__ring--a {
+  width: 240px;
+  height: 240px;
+  right: -90px;
+  top: 40px;
+}
+.c3d__ring--b {
+  width: 150px;
+  height: 150px;
+  right: -40px;
+  top: 85px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.c3d__body {
+  position: relative;
+  z-index: 1;
+}
+.c3d__body h3 {
+  margin: 0 0 8px;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.c3d__body p {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.c3d__cta {
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #17194f;
+  font:
+    500 14px "Figtree",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.c3d__cta:hover {
+  transform: translateY(-2px);
+}
+
+.c3d__cta:focus-visible,
+.c3d__arrow:focus-visible,
+.c3d__dot:focus-visible,
+.c3d__hit:focus-visible {
+  outline: 2px solid var(--c3d-accent);
+  outline-offset: 3px;
+}
+
+/* invisible button over side cards: click to bring to center */
+.c3d__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- controls ---------- */
+.c3d__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+  direction: ltr;
+
+}
+
+.c3d__arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c3d-line);
+  background: transparent;
+  color: var(--c3d-ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.c3d__arrow:hover {
+  background: var(--a);
+  border-color: var(--a);
+  color: var(--c3d-bg);
+}
+
+.c3d__dots {
+  display: flex;
+  gap: 8px;
+}
+.c3d__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c3d-line);
+  cursor: pointer;
+  transition:
+    width 0.35s var(--ease),
+    background 0.35s;
+}
+.c3d__dot.is-active {
+  width: 26px;
+  background: var(--a);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .c3d {
+    --w: 228px;
+    --h: 340px;
+    --step: 150px;
+    --depth: 90px;
+  }
+  .c3d__body h3 {
+    font-size: 24px;
+  }
+  .c3d__body p {
+    font-size: 14px;
+  }
+  .c3d__ring--a {
+    width: 190px;
+    height: 190px;
+  }
+  .c3d__ring--b {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c3d__card,
+  .c3d__dot,
+  .c3d__cta {
+    transition: none;
+  }
+}

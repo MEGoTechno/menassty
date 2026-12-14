@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Cairo:wght@600;800&display=swap");
+
+.ac {
+  /* same tokens as SectionTitle so both can share one theme */
+  --ac-accent: rgb(51, 185, 140);
+  --ac-accent-ink: color-mix(in srgb, var(--ac-accent) 55%, #000);
+  --ac-ink: #0f2a22;
+  --ac-muted: #4f6b62;
+  --ac-bg: #ffffff; /* set this to your page background */
+  --ac-radius: 22px;
+  --ac-border: 2px;
+  --ac-node-offset: calc(var(--ac-radius) * 0.293 - var(--ac-border) / 2);
+
+  list-style: none;
+  margin: 0 auto;
+  padding: 24px clamp(0px, 2vw, 8px) 0;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 44px 24px; /* extra row gap leaves room for the icon badge */
+  font-family: "Bricolage Grotesque", "Cairo", system-ui, sans-serif;
+  color: var(--ac-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ac {
+    --ac-ink: #e8fff6;
+    --ac-muted: #9bb8ad;
+    --ac-bg: #0b1512;
+    --ac-accent-ink: var(--ac-accent);
+  }
+}
+
+.ac__card {
+  position: relative;
+  padding: 38px 24px 26px;
+  text-align: start;
+  border: var(--ac-border) dotted transparent;
+  border-radius: var(--ac-radius);
+  transition:
+    border-color 0.8s ease calc(0.15s + var(--i) * 0.07s),
+    transform 0.35s ease;
+}
+.ac--in .ac__card {
+  border-color: var(--ac-accent);
+}
+
+/* icon badge sits on the top border and cuts through the dotted line */
+.ac__badge {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 22px;
+  transform: translateY(-50%);
+  padding: 0 8px;
+  background: var(--ac-bg);
+  opacity: 0;
+  transition: opacity 0.6s ease calc(0.3s + var(--i) * 0.07s);
+}
+.ac--in .ac__badge {
+  opacity: 1;
+}
+.ac__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--ac-accent-ink);
+  background: color-mix(in srgb, var(--ac-accent) 16%, var(--ac-bg));
+}
+
+.ac__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ac__text {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ac-muted);
+  text-wrap: pretty;
+}
+
+.ac__title,
+.ac__text {
+  opacity: 0;
+  transition: opacity 0.7s ease calc(0.4s + var(--i) * 0.07s);
+  white-space: pre-line;
+}
+.ac--in .ac__title,
+.ac--in .ac__text {
+  opacity: 1;
+}
+
+/* one corner node per card, same look as SectionTitle's nodes */
+.ac {
+  --ac-tx: 50%; /* flips to -50% in RTL */
+}
+.ac[dir="rtl"],
+[dir="rtl"] .ac {
+  --ac-tx: -50%;
+}
+.ac__node {
+  position: absolute;
+  bottom: var(--ac-node-offset);
+  inset-inline-end: var(--ac-node-offset);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ac-accent);
+  border: 3px solid var(--ac-bg);
+  transform: translate(var(--ac-tx), 50%) scale(0);
+}
+.ac--in .ac__node {
+  transform: translate(var(--ac-tx), 50%) scale(1);
+  animation: ac-node-in 0.5s cubic-bezier(0.3, 1.7, 0.5, 1)
+    calc(0.5s + var(--i) * 0.07s) backwards;
+}
+@keyframes ac-node-in {
+  from {
+    transform: translate(var(--ac-tx), 50%) scale(0);
+  }
+}
+
+/* hover: the card lifts and its node pings once */
+@media (hover: hover) {
+  .ac--in .ac__card:hover {
+    transform: translateY(-4px);
+  }
+  .ac--in .ac__card:hover .ac__node {
+    animation: ac-ping 1s ease-out;
+  }
+}
+@keyframes ac-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac-accent) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac__card,
+  .ac__badge,
+  .ac__title,
+  .ac__text {
+    transition: none;
+  }
+  .ac--in .ac__node,
+  .ac--in .ac__card:hover .ac__node {
+    animation: none;
+  }
+  .ac--in .ac__card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,139 @@
+:root {
+  --bg: #fff;
+  --fg: #12142a;
+  --mut: #5b6080;
+  --card: #ffffff;
+  --line: #e3e6f2;
+  --a: rgb(51, 185, 140);
+  --ab: rgb(23, 121, 88);
+  --b: #3b9cff;
+  --c: #ff8a4c;
+  --glow: rgba(51, 185, 140, 0.28);
+  --scr: #0f1226;
+  --scrfg: #e8eaff;
+  --scrmut: #8b91c4;
+  --scrcard: #1a1e3a;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+/* Screen glare */
+.scr {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.12) 15%,
+    rgba(255, 255, 255, 0.045) 35%,
+    transparent 65%
+  );
+
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+:root {
+  --primary-main: #2390d8;
+  --divider: rgba(128, 128, 128, 0.25);
+  --background-paper: #ffffff;
+}
+
+[data-theme="dark"] {
+  --primary-main: #2390d8;
+  --divider: rgba(255, 255, 255, 0.2);
+  --background-paper: #1e1e1e;
+}
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/myfont.ttf") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0c1c;
+    --fg: #f0f1ff;
+    --mut: #9aa0cf;
+    --card: #141834;
+    --line: #252a52;
+    --glow: rgba(51, 185, 140, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0c1c;
+  --fg: #f0f1ff;
+  --mut: #9aa0cf;
+  --card: #141834;
+  --line: #252a52;
+  --glow: rgba(51, 185, 140, 0.35);
+  color-scheme: dark;
+}
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scrollbar-gutter: stable;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  overflow-x: hidden;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 0 0 var(--a);
+  animation: ping 1.8s infinite;
+}
+@keyframes ping {
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+/* ---- Arabic / RTL ---- */
+html[lang="ar"] body {
+  font-family: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+/* negative letter-spacing breaks Arabic letter joining */
+[dir="rtl"] h1,
+[dir="rtl"] .logo,
+[dir="rtl"] .stats b {
+  letter-spacing: 0;
+}
+[dir="rtl"] h1 {
+  line-height: 1.3;
+}
+[dir="rtl"] .copy p {
+  line-height: 1.8;
+}

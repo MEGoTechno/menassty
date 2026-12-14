@@ -1,0 +1,250 @@
+.charm-backdrop,
+.charm-card {
+  --primary: #0b7a75;
+  --primary-deep: #063f3c;
+  --primary-ink: #031f1e;
+  --primary-light: #3fc4bb;
+  --cream: #f7f0e1;
+  --cream-soft: rgba(247, 240, 225, 0.82);
+}
+
+/* Backdrop */
+.charm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  /* padding: 1.25rem; */
+  /* background:
+    radial-gradient(
+      60% 50% at 20% 15%,
+      rgba(11, 122, 117, 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 50% at 85% 90%,
+      rgba(63, 196, 187, 0.25),
+      transparent 70%
+    ),
+    rgba(3, 31, 30, 0.78); */
+  backdrop-filter: blur(8px);
+  animation: charm-fade 0.35s ease both;
+}
+
+/* Card */
+.charm-card {
+  position: relative;
+  width: min(32rem, 100%);
+  padding: 2.75rem 2.25rem 2rem;
+  border-radius: 1.75rem;
+  color: var(--cream);
+  background:
+    radial-gradient(120% 80% at 0% 0%, var(--primary) 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, #0a5c58 0%, transparent 65%),
+    linear-gradient(160deg, var(--primary-deep), var(--primary-ink));
+  box-shadow:
+    0 0 0 1px rgba(247, 240, 225, 0.14) inset,
+    0 30px 80px -20px rgba(0, 0, 0, 0.6),
+    0 0 90px -30px var(--primary);
+  overflow: hidden;
+  outline: none;
+  animation: charm-pop 0.5s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+}
+
+/* Soft grain for depth */
+.charm-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Drifting light */
+.charm-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+.charm-glow--a {
+  width: 14rem;
+  height: 14rem;
+  top: -5rem;
+  right: -4rem;
+  background: var(--primary-light);
+  opacity: 0.35;
+  animation: charm-drift 9s ease-in-out infinite alternate;
+}
+.charm-glow--b {
+  width: 12rem;
+  height: 12rem;
+  bottom: -6rem;
+  left: -3rem;
+  background: var(--primary);
+  opacity: 0.6;
+  animation: charm-drift 11s ease-in-out infinite alternate-reverse;
+}
+
+/* Rising steam curl */
+.charm-steam {
+  position: absolute;
+  top: 1.6rem;
+  left: 2.25rem;
+  width: 2.6rem;
+  height: 3rem;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    radial-gradient(closest-side, rgba(247, 240, 225, 0.9), transparent) 0
+      100% / 0.9rem 1.4rem no-repeat,
+    radial-gradient(closest-side, rgba(247, 240, 225, 0.7), transparent) 50%
+      60% / 0.9rem 1.4rem no-repeat,
+    radial-gradient(closest-side, rgba(247, 240, 225, 0.5), transparent) 100%
+      20% / 0.9rem 1.4rem no-repeat;
+  filter: blur(2px);
+  animation: charm-steam 4s ease-in-out infinite;
+}
+
+/* Content */
+.charm-title {
+  position: relative;
+  margin: 3.2rem 0 1rem;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 5.5vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.charm-body {
+  position: relative;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--cream-soft);
+}
+.charm-body p {
+  margin: 0;
+}
+
+.charm-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Buttons */
+.charm-btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+.charm-btn--primary {
+  background: var(--cream);
+  color: var(--primary);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+}
+.charm-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6);
+}
+.charm-btn--ghost {
+  background: transparent;
+  color: var(--cream);
+  border-color: rgba(247, 240, 225, 0.35);
+}
+.charm-btn--ghost:hover {
+  background: rgba(247, 240, 225, 0.1);
+}
+
+.charm-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 240, 225, 0.25);
+  background: rgba(247, 240, 225, 0.08);
+  color: var(--cream);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+.charm-close:hover {
+  background: rgba(247, 240, 225, 0.2);
+  transform: rotate(90deg);
+}
+
+.charm-btn:focus-visible,
+.charm-close:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Motion */
+@keyframes charm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes charm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+@keyframes charm-drift {
+  to {
+    transform: translate(-1.5rem, 1.5rem) scale(1.15);
+  }
+}
+@keyframes charm-steam {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-0.5rem);
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 480px) {
+  .charm-card {
+    padding: 2.5rem 1.4rem 1.5rem;
+  }
+  .charm-steam {
+    left: 1.4rem;
+  }
+  .charm-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charm-backdrop,
+  .charm-card,
+  .charm-glow,
+  .charm-steam {
+    animation: none;
+  }
+}
