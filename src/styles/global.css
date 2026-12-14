@@ -18,6 +18,14 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
 }
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
 /* Screen glare */
 .scr {
   position: absolute;
@@ -55,7 +63,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
