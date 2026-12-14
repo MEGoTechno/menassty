@@ -10,6 +10,7 @@ import Value from "./pages/Value.jsx";
 import Services from "./pages/Services.jsx";
 import PortfolioPage from "./pages/PortfolioPage.jsx";
 import FeaturesPage from "./pages/FeaturesPage.jsx";
+import { HelmetProvider } from "react-helmet-async";
 
 
 const routes = [
@@ -31,8 +32,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <LanguageProvider>
-      <RouterProvider router={router} />
-    </LanguageProvider>
+    <HelmetProvider>
+      <LanguageProvider>
+        <RouterProvider router={router} />
+      </LanguageProvider>
+    </HelmetProvider>
   </StrictMode>
 );

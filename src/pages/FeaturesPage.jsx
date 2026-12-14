@@ -2,6 +2,7 @@ import AboutCards from "../components/advantages/About"
 import SectionTitle from "../components/assets/SectionTitle";
 import Banner from "../components/banner/Banner";
 import { useI18n } from "../i18n/LanguageProvider";
+import SEOHelmetAsync from "../styles/SEOHelmetAsync.jsx";
 import Title from "./Title";
 
 const platform = [
@@ -92,8 +93,14 @@ const desgins = [
 
 function FeaturesPage() {
     const { t } = useI18n();
+    console.log(location)
     return (
         <section style={{ margin: '16px 0' }}>
+            <SEOHelmetAsync
+                title={t.sections.featuresTitle}
+                desc={t.sections.featuresSubtitle}
+                url={location.href}
+            />
             <Banner>
 
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px' }}>

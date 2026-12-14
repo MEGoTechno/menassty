@@ -239,3 +239,8 @@
     transform: translate(var(--tx), var(--ty)) scale(1);
   }
 }
+
+/* Disable dotted background */
+.st--no-dots::before {
+  display: none;
+}

@@ -8,7 +8,7 @@ export default function SectionTitle({
   title,
   subtitle,
   as: Tag = "h2",
-  className = "", isLight = false
+  className = "", isLight = false, noDots = false
 }) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -34,7 +34,7 @@ export default function SectionTitle({
   }, []);
 
   return (
-    <div ref={ref} className={`st ${inView ? "st--in" : ""} ${isLight ? "light-st" : ""} ${className}`.trim()}>
+    <div ref={ref} className={`st ${inView ? "st--in" : ""} ${noDots && 'st--no-dots'} ${isLight ? "light-st" : ""} ${className}`.trim()}>
       {label && (
         <span className="st__label">
           <i className="st__label-dot" aria-hidden="true" />

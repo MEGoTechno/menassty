@@ -1,7 +1,7 @@
 import './banner.css'
 function Banner({ text = 'Your banner text', children, className = '' }) {
     return (
-        <div class={`banner ${className}`}>
+        <div className={`banner ${className}`}>
             {children}
         </div>
     )
